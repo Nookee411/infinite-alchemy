@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "name_idx" ON "elements" USING btree ("name");

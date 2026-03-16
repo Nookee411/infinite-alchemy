@@ -1,0 +1,2 @@
+ALTER TABLE "combinations" ADD COLUMN "result_id" integer NOT NULL;--> statement-breakpoint
+ALTER TABLE "combinations" ADD CONSTRAINT "combinations_result_id_elements_id_fk" FOREIGN KEY ("result_id") REFERENCES "public"."elements"("id") ON DELETE no action ON UPDATE no action;

@@ -1,0 +1,53 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: back/docker/Dev.Dockerfile
+    ports:
+      - "${SERVER_PORT:-8000}:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - yarn-cache:/usr/local/share/.cache/yarn
+    command: sh -c "npm install && npm run dev"
+    env_file: .env
+    tty: true
+    restart: no
+  db:
+    restart: no
+    volumes:
+      - postgres:/data/postgres
+    environment:
+      - PGDATA=/data/postgres
+      - POSTGRES_USER=hono-template
+      - POSTGRES_PASSWORD=hono-template
+      - POSTGRES_DB=hono-template
+  redis:
+    restart: no
+    volumes:
+      - ./docker/redis/data:/data
+  redis-insight:
+    container_name: redis-insight-${PROJECT_NAME:-project}
+    image: redislabs/redisinsight:latest
+    restart: no
+    ports:
+      - "8070:5540"
+    networks:
+      - project-network
+
+  adminer:
+    container_name: adminer-${PROJECT_NAME:-project}
+    image: adminer:standalone
+    environment:
+      - ADMINER_DEFAULT_SERVER=${POSTGRES_HOST:-db}
+    ports:
+      - "8079:8080"
+    links:
+      - db:db
+    networks:
+      - project-network
+
+volumes:
+  postgres:
+  redis:
+  yarn-cache:

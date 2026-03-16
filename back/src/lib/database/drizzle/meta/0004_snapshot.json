@@ -1,0 +1,159 @@
+{
+  "id": "7bf7fe0c-e35b-469a-9018-41a19ec268f1",
+  "prevId": "4df3c2e8-5178-4560-b056-ea3cb51086ce",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.combinations": {
+      "name": "combinations",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "element_a_id": {
+          "name": "element_a_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "element_b_id": {
+          "name": "element_b_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "result_id": {
+          "name": "result_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "combinations_bidirectional_ids": {
+          "name": "combinations_bidirectional_ids",
+          "columns": [
+            {
+              "expression": "LEAST(\"element_a_id\", \"element_b_id\"), GREATEST(\"element_a_id\", \"element_b_id\")",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "combinations_element_a_id_elements_id_fk": {
+          "name": "combinations_element_a_id_elements_id_fk",
+          "tableFrom": "combinations",
+          "tableTo": "elements",
+          "columnsFrom": [
+            "element_a_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "combinations_element_b_id_elements_id_fk": {
+          "name": "combinations_element_b_id_elements_id_fk",
+          "tableFrom": "combinations",
+          "tableTo": "elements",
+          "columnsFrom": [
+            "element_b_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "combinations_result_id_elements_id_fk": {
+          "name": "combinations_result_id_elements_id_fk",
+          "tableFrom": "combinations",
+          "tableTo": "elements",
+          "columnsFrom": [
+            "result_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.elements": {
+      "name": "elements",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "emoji": {
+          "name": "emoji",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "name_idx": {
+          "name": "name_idx",
+          "columns": [
+            {
+              "expression": "name",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

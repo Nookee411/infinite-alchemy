@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "combinations_bidirectional_ids" ON "combinations" USING btree (LEAST("element_a_id", "element_b_id"), GREATEST("element_a_id", "element_b_id"));

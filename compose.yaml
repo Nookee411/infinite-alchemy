@@ -1,0 +1,45 @@
+services:
+  app:
+    container_name: app-${PROJECT_NAME:-project}
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    networks:
+      - project-network
+  db:
+    container_name: db-${PROJECT_NAME:-project}
+    image: postgres:13.15-alpine3.20
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: postgres
+    volumes:
+      - project_postgresql_data:/var/lib/postgresql2/data
+    restart: always
+    networks:
+      - project-network
+  redis:
+    container_name: redis-${PROJECT_NAME:-project}
+    image: "redis/redis-stack:latest"
+    volumes:
+      - project_redis_data:/data
+    restart: always
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+    networks:
+      - project-network
+
+volumes:
+  project_postgresql_data:
+    driver: local
+  project_redis_data:
+    driver: local
+
+networks:
+  project-network:
+    driver: bridge
