@@ -2,7 +2,7 @@ services:
   app:
     container_name: app-${PROJECT_NAME:-project}
     build:
-      context: .
+      context: ./back/
       dockerfile: docker/Dockerfile
     ports:
       - "3000:3000"
@@ -13,7 +13,7 @@ services:
     container_name: db-${PROJECT_NAME:-project}
     image: postgres:13.15-alpine3.20
     env_file:
-      - .env
+      - back/.env
     environment:
       POSTGRES_USER: postgres
     volumes:
@@ -28,7 +28,7 @@ services:
       - project_redis_data:/data
     restart: always
     env_file:
-      - .env
+      - back/.env
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
     networks:

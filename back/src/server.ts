@@ -1,4 +1,9 @@
-import { HttpApiBuilder, HttpApiSwagger, HttpMiddleware, HttpServer } from "@effect/platform"
+import {
+  HttpApiBuilder,
+  HttpApiSwagger,
+  HttpMiddleware,
+  HttpServer
+} from "@effect/platform"
 import { NodeHttpServer, NodeRuntime } from "@effect/platform-node"
 import { Effect, Layer, Logger } from "effect"
 import { createServer } from "node:http"
@@ -10,8 +15,9 @@ import { CombinationsLive } from "./modules/combinations/combinations.controller
 import { CombinationService } from "./modules/combinations/combinations.service.js"
 import { ElementsLive } from "./modules/elements/elements.controller.js"
 import { ElementsService } from "./modules/elements/elements.service.js"
+import { GeneralLive } from "./modules/general/general.controller.js"
 
-const StartupLayer = Layer.effectDiscard(Effect.gen(function*() {
+const StartupLayer = Layer.effectDiscard(Effect.gen(function* () {
   const elService = yield* ElementsService
   yield* elService.seedElements
   yield* Effect.logInfo("Server startup block")
@@ -19,6 +25,7 @@ const StartupLayer = Layer.effectDiscard(Effect.gen(function*() {
 
 const MyApiLive = HttpApiBuilder.api(MyApi).pipe(
   Layer.provide(CombinationsLive),
+  Layer.provide(GeneralLive),
   Layer.provide(ElementsLive),
   Layer.provide(StartupLayer),
   Layer.provide(ElementsService.Live),
@@ -30,7 +37,7 @@ const MyApiLive = HttpApiBuilder.api(MyApi).pipe(
 
 const ServerLive = HttpApiBuilder.serve(HttpMiddleware.logger).pipe(
   Layer.provide(HttpApiSwagger.layer({
-    "path": "/swagger"
+    "path": "/docs"
   })),
   Layer.provide(MyApiLive),
   HttpServer.withLogAddress,

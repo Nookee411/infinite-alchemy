@@ -31,6 +31,10 @@ const GetelementsRequestSchema = Schema.Struct({
   )
 })
 
+const HealthResponseSchema = Schema.Struct({
+  timestamp: Schema.Number
+})
+
 export const CombinationsGroup = HttpApiGroup.make("combinations").add(
   HttpApiEndpoint.post("combine")`/combine`
     .addSuccess(ApiResponseSchema(Schema.Struct({
@@ -40,6 +44,12 @@ export const CombinationsGroup = HttpApiGroup.make("combinations").add(
     .setPayload(CombinePayloadSchema)
 ).prefix("/combinations")
 
+export const GeneralGroup = HttpApiGroup.make("general").add(
+  HttpApiEndpoint.get("health")`/health`.addSuccess(
+    ApiResponseSchema(HealthResponseSchema)
+  )
+)
+
 export const ElementsGroup = HttpApiGroup.make("elements").add(
   HttpApiEndpoint.get("get")`/`
     .setPayload(GetelementsRequestSchema)
@@ -48,6 +58,7 @@ export const ElementsGroup = HttpApiGroup.make("elements").add(
 
 export const MyApi = HttpApi.make("Api")
   .add(CombinationsGroup)
+  .add(GeneralGroup)
   .add(ElementsGroup)
   .addError(DatabaseError, { status: 500 })
   .addError(CacheError, { status: 500 })

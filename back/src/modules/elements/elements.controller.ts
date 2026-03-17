@@ -8,11 +8,11 @@ export const ElementsLive = HttpApiBuilder.group(
   MyApi,
   "elements",
   (handlers) =>
-    Effect.gen(function*() {
+    Effect.gen(function* () {
       const efService = yield* ElementsService
       const cursorSchema = getCursorSchema("elements")
       return handlers.handle("get", (request) =>
-        Effect.gen(function*() {
+        Effect.gen(function* () {
           const { cursor, limit } = request.payload
           const result = yield* efService.getList({
             cursor,

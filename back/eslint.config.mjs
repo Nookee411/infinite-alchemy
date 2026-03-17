@@ -67,6 +67,7 @@ export default [
           "CallExpression[callee.property.name='push'] > SpreadElement.arguments",
         message: "Do not use spread arguments in Array.push"
       }],
+      "require-yield": "off",
 
       "no-unused-vars": "off",
       "prefer-rest-params": "off",
@@ -113,7 +114,8 @@ export default [
           quoteStyle: "alwaysDouble",
           trailingCommas: "never",
           operatorPosition: "maintain",
-          "arrowFunction.useParentheses": "force"
+          "arrowFunction.useParentheses": "force",
+          spaceAround: false
         }
       }]
     }
