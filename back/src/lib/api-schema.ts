@@ -45,7 +45,7 @@ export const CombinationsGroup = HttpApiGroup.make("combinations").add(
 ).prefix("/combinations")
 
 export const GeneralGroup = HttpApiGroup.make("general").add(
-  HttpApiEndpoint.get("health")`/health`.addSuccess(
+  HttpApiEndpoint.get("health")`/`.addSuccess(
     ApiResponseSchema(HealthResponseSchema)
   )
 )
